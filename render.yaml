@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: mytime
+    runtime: docker
+    plan: free
+    region: virginia
+    autoDeployTrigger: commit
+    healthCheckPath: /healthz
+    envVars:
+      - key: ASPNETCORE_HTTP_PORTS
+        value: "8080"
+      - key: PORT
+        value: "8080"
+      - key: Jwt__Key
+        generateValue: true
+      - key: Mongo__ConnectionString
+        sync: false
+      - key: AzureAI__Endpoint
+        value: https://mytime-ai-eus2.openai.azure.com/
+      - key: AzureAI__Deployment
+        value: gpt-5.4-mini
+      - key: AzureAI__ApiKey
+        sync: false

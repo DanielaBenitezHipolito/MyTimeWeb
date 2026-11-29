@@ -1,0 +1,11 @@
+# Base de datos para desarrollo local.
+services:
+  mongo:
+    image: mongo:8
+    ports:
+      - "127.0.0.1:27027:27017"
+    volumes:
+      - mytime-mongo:/data/db
+
+volumes:
+  mytime-mongo:
